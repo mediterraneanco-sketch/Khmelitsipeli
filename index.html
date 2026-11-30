@@ -139,6 +139,15 @@ html[lang="ar"] .narrative-box{border-left:none; border-right:4px solid var(--go
 }
 .eco-link:hover{border-color:var(--gold); background:var(--card); transform:translateY(-1px)}
 
+/* map block */
+.map-frame{
+  margin-top:14px; border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  background:var(--soft);
+}
+.map-frame iframe{
+  width:100%; height:340px; border:0; display:block;
+}
+
 /* toc */
 .toc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:8px; margin-top:14px}
 .toc-a{
@@ -251,6 +260,7 @@ html[lang="ar"] .totop{right:auto; left:18px}
     <button class="btn" id="fsDown" title="A−">A−</button>
     <button class="btn" id="fsUp" title="A+">A+</button>
     <button class="btn" id="theme" title="Theme">ღამე</button>
+    <a class="btn" href="#map">Google Maps</a>
     <a class="btn" href="#toc" id="tocBtn">სარჩევი</a>
   </div>
 </header>
@@ -264,6 +274,7 @@ html[lang="ar"] .totop{right:auto; left:18px}
   <div class="chips" id="heroChips"></div>
   <a class="cta primary" href="#s1" id="ctaStart">კითხვის დაწყება</a>
   <a class="cta ghost" href="#toc" id="ctaToc">სარჩევი</a>
+  <a class="cta ghost" href="https://maps.app.goo.gl/7FbWCgCsujt33avJ9" target="_blank" rel="noopener" id="ctaMap">Google Maps ↗</a>
 </section>
 
 <main class="wrap">
@@ -278,6 +289,24 @@ html[lang="ar"] .totop{right:auto; left:18px}
     <h2 id="ecoTitle">გამოცემები და ეკოსისტემა</h2>
     <p class="small" id="ecoSub">ენობრივი გამოცემები და დაკავშირებული გვერდები</p>
     <div class="eco-grid" id="ecoGrid"></div>
+  </section>
+
+  <section class="panel reveal in" id="map">
+    <h2 id="mapTitle">Google Maps — ჩარგალი · ფშავი</h2>
+    <p class="small" id="mapSub">ლოკაცია რუკაზე · 42.3295032, 44.9232883</p>
+    <div class="map-frame">
+      <iframe
+        id="gmapIframe"
+        src="https://www.google.com/maps?q=42.3295032,44.9232883&hl=ka&z=15&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+        title="Google Maps">
+      </iframe>
+    </div>
+    <div class="eco-grid">
+      <a class="eco-link" id="mapOpenBtn" href="https://maps.app.goo.gl/7FbWCgCsujt33avJ9" target="_blank" rel="noopener">გახსნა Google Maps-ში ↗</a>
+    </div>
   </section>
 
   <section class="panel reveal in" id="toc">
@@ -304,6 +333,8 @@ html[lang="ar"] .totop{right:auto; left:18px}
   "use strict";
 
   const PHOTO_SRC = "file_1795345836708.jpg";
+  const MAP_URL = "https://maps.app.goo.gl/7FbWCgCsujt33avJ9";
+  const MAP_COORDS = "42.3295032,44.9232883";
 
   const ECO_LINKS = [
     {
@@ -317,12 +348,17 @@ html[lang="ar"] .totop{right:auto; left:18px}
     {
       href: "https://mediterraneanco-sketch.github.io/hg/index.html",
       label: { ka: "სტუმარ-მასპინძელი ↗", en: "Host and Guest ↗", ar: "المضيف والضيف ↗" }
+    },
+    {
+      href: MAP_URL,
+      label: { ka: "Google Maps ↗", en: "Google Maps ↗", ar: "خرائط جوجل ↗" }
     }
   ];
 
   const UI = {
     ka: {
       dir: "ltr",
+      mapHl: "ka",
       title: "ხმელი წიფელი — ჩარგლის მემკვიდრეობა",
       brandTitle: "ხმელი წიფელი",
       brandAuthor: "ვაჟა-ფშაველა",
@@ -337,6 +373,7 @@ html[lang="ar"] .totop{right:auto; left:18px}
       chips: ["11 სცენა", "≈ 11 წთ კითხვა", "KA / EN / AR", "ვახტანგ იმერლიშვილი"],
       ctaStart: "კითხვის დაწყება",
       ctaToc: "სარჩევი",
+      ctaMap: "Google Maps ↗",
       narTitle: "ნარატიული ხედვა — ხმელი წიფელი როგორც მეხსიერების ხიდი",
       narSub: "ნარატიული ადაპტაცია: ვახტანგ იმერლიშვილი · Chargali Legacy",
       narrative: [
@@ -346,6 +383,9 @@ html[lang="ar"] .totop{right:auto; left:18px}
       narrativeSig: "ნარატიული ადაპტაცია: ვახტანგ იმერლიშვილი",
       ecoTitle: "გამოცემები და ეკოსისტემა",
       ecoSub: "ენობრივი გამოცემები და დაკავშირებული გვერდები",
+      mapTitle: "Google Maps — ჩარგალი · ფშავი",
+      mapSub: "ლოკაცია რუკაზე · 42.3295032, 44.9232883",
+      mapOpenBtn: "გახსნა Google Maps-ში ↗",
       tocTitle: "სარჩევი",
       tocSub: "11 სცენა · დააჭირე სათაურს გადასვლისთვის",
       poemLabel: "ლექსი",
@@ -353,12 +393,13 @@ html[lang="ar"] .totop{right:auto; left:18px}
       closingLine: "„ესღაა იმისი ნუგეში...“",
       closingSig: "ვაჟა-ფშაველა · ნარატიული ადაპტაცია: ვახტანგ იმერლიშვილი · Chargali Legacy",
       footer: [
-        "ტექსტი: ვაჟა-ფშაველა, „ხმელი წიფელი“ (1888–1889) · ნარატიული ადაპტაცია: ვახტანგ იმერლიშვილი.",
+        'ტექსტი: ვაჟა-ფშაველა, „ხმელი წიფელი“ (1888–1889) · ნარატიული ადაპტაცია: ვახტანგ იმერლიშვილი · <a href="https://maps.app.goo.gl/7FbWCgCsujt33avJ9" target="_blank" rel="noopener">Google Maps ↗</a>.',
         'პროექტების პორტალი: <a href="https://chargalilegacy.github.io/" target="_blank" rel="noopener">chargalilegacy.github.io</a> · <a href="#toc">დაბრუნება სარჩევში ↑</a>'
       ]
     },
     en: {
       dir: "ltr",
+      mapHl: "en",
       title: "The Withered Beech — Chargali Legacy",
       brandTitle: "The Withered Beech",
       brandAuthor: "Vazha-Pshavela",
@@ -373,6 +414,7 @@ html[lang="ar"] .totop{right:auto; left:18px}
       chips: ["11 Scenes", "≈ 11 min read", "KA / EN / AR", "Vakhtang Imerlishvili"],
       ctaStart: "Start Reading",
       ctaToc: "Contents",
+      ctaMap: "Google Maps ↗",
       narTitle: "Narrative Vision — The Withered Beech as a Bridge of Memory",
       narSub: "Narrative Adaptation: Vakhtang Imerlishvili · Chargali Legacy",
       narrative: [
@@ -382,6 +424,9 @@ html[lang="ar"] .totop{right:auto; left:18px}
       narrativeSig: "Narrative Adaptation: Vakhtang Imerlishvili",
       ecoTitle: "Editions & Ecosystem",
       ecoSub: "Language editions and connected pages",
+      mapTitle: "Google Maps — Chargali · Pshavi",
+      mapSub: "Map location · 42.3295032, 44.9232883",
+      mapOpenBtn: "Open in Google Maps ↗",
       tocTitle: "Table of Contents",
       tocSub: "11 scenes · Select a title to jump directly",
       poemLabel: "Poem",
@@ -389,12 +434,13 @@ html[lang="ar"] .totop{right:auto; left:18px}
       closingLine: "“That alone is its comfort...”",
       closingSig: "Vazha-Pshavela · Narrative Adaptation: Vakhtang Imerlishvili · Chargali Legacy",
       footer: [
-        "Source text: Vazha-Pshavela, “The Withered Beech” (1888–1889) · Narrative adaptation: Vakhtang Imerlishvili.",
+        'Source text: Vazha-Pshavela, “The Withered Beech” (1888–1889) · Narrative adaptation: Vakhtang Imerlishvili · <a href="https://maps.app.goo.gl/7FbWCgCsujt33avJ9" target="_blank" rel="noopener">Google Maps ↗</a>.',
         'Project hub: <a href="https://chargalilegacy.github.io/" target="_blank" rel="noopener">chargalilegacy.github.io</a> · <a href="#toc">Back to contents ↑</a>'
       ]
     },
     ar: {
       dir: "rtl",
+      mapHl: "ar",
       title: "الزانة اليابسة — إرث شارغالي",
       brandTitle: "الزانة اليابسة",
       brandAuthor: "فاجا بشافيلا",
@@ -409,6 +455,7 @@ html[lang="ar"] .totop{right:auto; left:18px}
       chips: ["١١ مشهداً", "≈ ١١ دقيقة قراءة", "KA / EN / AR", "فاختانغ إيمرليشفيلي"],
       ctaStart: "ابدأ القراءة",
       ctaToc: "الفهرس",
+      ctaMap: "خرائط جوجل ↗",
       narTitle: "رؤية سردية — الزانة اليابسة كجسر للذاكرة",
       narSub: "إعداد سردي: فاختانغ إيمرليشفيلي · Chargali Legacy",
       narrative: [
@@ -418,6 +465,9 @@ html[lang="ar"] .totop{right:auto; left:18px}
       narrativeSig: "إعداد سردي: فاختانغ إيمرليشفيلي",
       ecoTitle: "الإصدارات والمنظومة",
       ecoSub: "الإصدارات اللغوية والصفحات المرتبطة",
+      mapTitle: "خرائط جوجل — شارغالي · بشافي",
+      mapSub: "الموقع على الخريطة · 42.3295032, 44.9232883",
+      mapOpenBtn: "فتح في خرائط جوجل ↗",
       tocTitle: "الفهرس",
       tocSub: "١١ مشهداً · اضغط على العنوان للانتقال",
       poemLabel: "قصيدة",
@@ -425,7 +475,7 @@ html[lang="ar"] .totop{right:auto; left:18px}
       closingLine: "«هذا وحده عزاءُها...»",
       closingSig: "فاجا بشافيلا · إعداد سردي: فاختانغ إيمرليشفيلي · Chargali Legacy",
       footer: [
-        "النص: فاجا بشافيلا، «الزانة اليابسة» (١٨٨٨–١٨٨٩) · إعداد سردي: فاختانغ إيمرليشفيلي.",
+        'النص: فاجا بشافيلا، «الزانة اليابسة» (١٨٨٨–١٨٨٩) · إعداد سردي: فاختانغ إيمرليشفيلي · <a href="https://maps.app.goo.gl/7FbWCgCsujt33avJ9" target="_blank" rel="noopener">خرائط جوجل ↗</a>.',
         'بوابة المشاريع: <a href="https://chargalilegacy.github.io/" target="_blank" rel="noopener">chargalilegacy.github.io</a> · <a href="#toc">العودة إلى الفهرس ↑</a>'
       ]
     }
@@ -520,293 +570,195 @@ html[lang="ar"] .totop{right:auto; left:18px}
           { text: "وفيها دود كثير، فكلما مررت بقربها رأيت نقار الخشب جاثماً عليها يقرع خشبها المتداعي بكل قوته ويصيح كأنه يسخر منها، وقد نخرها حتى القلب." }
         ]
       }
-    },
-    {
-      id: "s5", num: "05", h: 175,
-      title: { ka: "ქარი და ჩამონგრეული ტოტები", en: "Wind and Fallen Boughs", ar: "الريح والأغصان المتهاوية" },
-      caption: { ka: "შეუპოვრობა, რომელიც ქარში არ იხრება", en: "Steadfastness that does not bend in the wind", ar: "الثبات الذي لا ينحني أمام الريح" },
-      type: "prose",
-      paragraphs: {
-        ka: [
-          { drop: true, text: "წიფელი დგას, დგას შეუშფოთრად, წარბშეუხრელად; არც ავს ამბობს, არც კარგსა. როცა ქარი უბერავს, სხვა ხეები ირწევიან, მხოლოდ ხმელი წიფელი არ ინძრევა; წინად კი, როცა იგი ჯანსაღად იყო, სიცოცხლით სავსე, ქარის ბერვაზე დაიწყებდა ზღვასავით ღელვას; მისი ტოტები და ფოთლები ჭექა-ქუხილივით ხმაურობას ასტეხდენ. ხმელის წიფლის ტოტები ამაყად დედამიწას სცემდენ, ასკდებოდენ." },
-          { text: "დიაღ, ეხლა ქარს ვეღარ მიჰყვება ხმელი წიფელი სხვა ხეებივით, ძველებურად, შეუპოვრად გულ-მკერდს ვეღარ უპყრობს ქარიშხალს. არ მოიდრიკება კი ხმელი წიფელი და, თუ მოსტყდება, იმისი რა ვსთქვათ... მოსტყდება, წაიქცევა, გვერდზე წაწვება, ფეხვები გამოჩნდებიან, აღმე თავაჭერილები, თითქოს ლოცულობდნენ, ღმერთს ევედრებოდნენ, შველასა სთხოვდენო." }
-        ],
-        en: [
-          { drop: true, text: "The beech stands unperturbed, brow unknit, saying neither good nor ill. When the wind blows, other trees sway while only the withered beech does not stir; once, when whole and full of life, it surged like the sea in the wind, its boughs and leaves roaring like thunder." },
-          { text: "Indeed, it no longer sways with the wind like the others or meets the gale chest-first as before. Yet the withered beech will not bend—and if it breaks, what can be said? If it breaks and falls on its side, its roots rise into the air like hands lifted in prayer." }
-        ],
-        ar: [
-          { drop: true, text: "تقف الزانة ثابتة لا تضطرب ولا تقطّب حاجباً، لا تقول شراً ولا خيراً. حين تهبّ الريح تتمايل الأشجار الأخرى وحدها لا تتحرك؛ أما حين كانت فتية مليئة بالحياة فكانت تموج كالبحر وتدوي أغصانها وأوراقها كالرعد." },
-          { text: "نعم، لم تعد تجاري الريح كغيرها أو تواجه العاصفة بصدرها كسابق عهدها، لكنها لا تنحني، وإن انكسرت فهوت على جنبها ارتفعت جذورها في الهواء كأنها تضرع وتطلب العون." }
-        ]
-      }
-    },
-    {
-      id: "s6", num: "06", h: 135,
-      title: { ka: "ზაფხულის ჩრდილი", en: "Summer Shade", ar: "ظل الصيف" },
-      caption: { ka: "ბუნების სილამაზე და შეუმჩნეველი ღირსება", en: "Forest life and quiet worth", ar: "حياة الغابة وقيمة خفية" },
-      type: "prose",
-      paragraphs: {
-        ka: [
-          { drop: true, text: "ზაფხულობით უფრო შესაბრალისია ხმელი წიფელი. სხვა ხეები მორთულან მწვანის ფოთლებით, უვნებელნი, უდარდელნი; მათზედ ათასი ფრინველი სხდება საგალობლად, ქედნები ღუღუნებენ იმათ ტოტებზე, ქერონა ჩიტი დაჰკრავს დაუსრულებელს გალობას, წიპრია იკლებს სტვენით იმათ არემარეს და მოუსვენრად გადახტ-გადმოხტის; ყელმოღერებული შველი და ირემი იმათ იჩრდილავს." },
-          { text: "ეს დაფოთლილი ხეები ამაყად დასცქერიან ბეჩავს ხმელს წიფელს, იმისი ეჩოთირებათ და ამბობენ: „ნეტავი შენ არ გვაუშნოებდეო!“ — არ იციან, რომ ხმელი წიფელი იმათზე მეტად ისხენიება და არიან, იპოვებიან ისეთნი კაცნი, რომელთაც მოსწონთ და უყვართ უბედურებაში ჩავარდნილი ხმელი წიფელი..." }
-        ],
-        en: [
-          { drop: true, text: "In summer the withered beech seems even more pitiable. Other trees are dressed in green leaves, carefree and whole; birds gather in their branches to sing, wood-pigeons coo, and deer rest in their shade." },
-          { text: "Those leafy trees look down proudly on the frail beech, troubled by its presence, saying, “If only you didn’t mar our look!” They do not know that the withered beech holds a deeper memory than they do—and there are people who cherish a noble tree fallen into hardship..." }
-        ],
-        ar: [
-          { drop: true, text: "في الصيف تبدو الزانة اليابسة أشد إثارة للشفقة؛ فالأشجار الأخرى مكللة بالخضرة وادعة مطمئنة، تصدح فيها الطيور وتهدل القماري ويستظل بظلالها الظباء والأيائل." },
-          { text: "تنظر الأشجار المورقة بكبرياء إلى الزانة الضعيفة وتقول متبرمة: «ليتكِ لا تشوّهين منظرنا!»؛ ولا تدري أن للزانة اليابسة ذكراً أعمق، وأن هناك من يحبّها في محنتها..." }
-        ]
-      }
-    },
-    {
-      id: "s7", num: "07", h: 60,
-      title: { ka: "სოფლის ხსენება", en: "Remembered in the Village", ar: "ذكرها في القرية" },
-      caption: { ka: "ხალხის მეხსიერება და ორიენტირი მთა-ბარში", en: "Living memory and a landmark of the highlands", ar: "ذاكرة الناس وعلامة الجبال" },
-      type: "prose",
-      paragraphs: {
-        ka: [
-          { drop: true, text: "სოფელში დღეში სამჯერ მაინც მოიგონებენ ხმელს წიფელს: „სადა გყვანდათ დღეს საქონელიო?“ — მამამ რომ ჰკითხოს თავის შვილებს, ისინი უჩვენებენ ხმელის წიფლის მიდამოს, გაღმითს ან გამოღმითს, თავს ან ბოლოს." },
-          { quote: true, text: "„ხმელ წიფლის ძირს, კლდეში, ვეფხი დაბუდებულაო, — ხმა არის სოფელში, — ლეკვები დაუყრიაო“. მონადირეებს ენახათ ხმელ წიფლის გარშემო დედა ვეფხის და იმის ლეკვების კვალი." },
-          { text: "— ეს სააბედე სოკო ხმელს წიფელს ავაჭერო, — ამბობს მეორე." },
-          { text: "დიაღ, არ იციან უგუნურმა ხეებმა, რომ ხალხს ჯერ არ დაუვიწყნია ხმელი წიფლის სახელი, კიდევ ახსოვს იმისი სიდიადე." }
-        ],
-        en: [
-          { drop: true, text: "In the village the withered beech is named at least three times a day: when a father asks his children where they herded the cattle, they point to the slopes near the withered beech—beyond it, this side of it, above or below." },
-          { quote: true, text: "“A leopard has made its lair in the rock beneath the withered beech,” word spreads in the village, “and raised its cubs.” Hunters had spotted tracks of the mother and her young around it." },
-          { text: "“I’ll cut this choice mushroom from the withered beech,” says another." },
-          { text: "Indeed, the heedless trees do not know that the people have not forgotten the withered beech’s name or its former greatness." }
-        ],
-        ar: [
-          { drop: true, text: "في القرية يُذكر اسم الزانة اليابسة ثلاث مرات في اليوم على الأقل؛ فإذا سأل الأب أبناءه أين رعيتم الماشية، أشاروا إلى سفوحها من ورائها أو دونها أو أعلاها أو أسفلها." },
-          { quote: true, text: "ويشيع في القرية أن نمراً اتخذ له عريناً في الصخر عند أصل الزانة اليابسة وأنجب أشبالاً، وقد رأى الصيادون آثار الأم وصغارها حولها." },
-          { text: "ويقول آخر: «سأجني هذا الفطر الثمين من الزانة اليابسة»." },
-          { text: "حقاً، لا تدرك الأشجار الغافلة أن الناس لم ينسوا اسم الزانة اليابسة ولا عظمتها." }
-        ]
-      }
-    },
-    {
-      id: "s8", num: "08", h: 140,
-      title: { ka: "„განა ყველა, რაც ხმელია...“", en: "“Not Everything Withered...”", ar: "«ليس كل ما هو يابس...»" },
-      type: "poem",
-      heading: { ka: "„განა ყველა, რაც ხმელია...“", en: "“Not Everything Withered...”", ar: "«ليس كل ما هو يابس...»" },
-      stanzas: {
-        ka: [
-          ["განა ყველა, რაც ხმელია,", "კაცისგან საწუნარია!?", "ათასს ცოცხლასა ბევრჯელა", "ათჯერ სჯობს ერთი მკვდარია."],
-          ["შენის დანახვით, ტიალო,", "გულს დარდი მაწევს ცხარია,", "რაკი გხედავ, რო ბეჩავად", "და უპატრონოდ ხარია, —", "თითქო დაჰკრესო განგაში,", "სამგლოვიარო ზარია.", "მინდა, რომ დიდხანს ნახარში", "და გულში ნადუღარია", "გაგიზიარო ვარამი,", "მდიოდეს ცრემლის ღვარია."],
-          ["რისთვის მოსულხარ, ბეჩავო,", "არ იგლოვები მკვდარია?!", "შენთვის არც წაწყმედა არი,", "არსად ცხონება არია!", "ვინ არ შეგიკრავს კუბოსა,", "ვინ არ აგინთოს სანთელი?..", "ვაჰ, რა ძნელია, კვდებოდეს,", "იკარგებოდეს სახელი!"]
-        ],
-        en: [
-          ["Not everything that’s withered", "Is worthy of disdain—", "One noble spirit fallen", "Outweighs a thousand vain."],
-          ["At sight of you, lone sentinel,", "A burning grief weighs deep,", "Seeing you stand forsaken", "Where silent shadows creep,", "As if an alarm were sounded", "Or funeral bells would toll—", "I’d share the long-simmered sorrow", "Steeped deep within my soul."],
-          ["Why have you lingered, fragile one,", "Unmourned yet still not dead?", "No utter ruin claims you,", "Nor heaven’s quiet bed;", "Who builds a coffin for you,", "Who lights a candle’s flame?..", "Ah, how hard it is to perish", "And lose a cherished name!"]
-        ],
-        ar: [
-          ["ليس كلُّ ما هو يابسٌ", "أهلاً لأن يُزدَرا،", "كم ميتٍ في فضله", "أغنى وأبقى أثرا."],
-          ["برؤيتكِ يا وحيدةً", "يثقلُ قلبي الشجن،", "إذ أراكِ في وهنٍ", "بلا راعٍ ولا سكن،", "كأنّ ناقوساً دقَّ", "أو جرساً للحداد رنّ،", "فأودّ أن أشاطركِ", "ما في الفؤاد اختزن."],
-          ["لماذا بقيتِ يا ضعيفةُ", "بلا رثاءٍ ولا مآل؟", "لا هلاكُ يطويكِ تاماً", "ولا نجاةُ ولا زوال؛", "فيا قسوةَ أن يفنى", "الاسمُ ويضيعُ الجلال!"]
-        ]
-      }
-    },
-    {
-      id: "s9", num: "09", h: 230,
-      title: { ka: "ბუ", en: "The Owl", ar: "البومة" },
-      caption: { ka: "ღამის ძახილი და მდუმარე ღამე", en: "A call in the night and quiet darkness", ar: "نداء في الليل وظلمة هادئة" },
-      type: "prose",
-      paragraphs: {
-        ka: [
-          { drop: true, text: "ღამღამობით ათასში ერთხელ ხმელს წიფელზე ბუ შეჯდება და დაკოდილის ხმით მოჰყვება გულმოკლული ძახილს: „ვერ იპოვეო?“ — და, როცა ძახილით დაქანცულს შემოესმის: „ვერა, ვერაო“, მოსაწყლებული თავს დაჰკიდებს და „ღრუ, ღრუ“, ხმადაბლა გულს ჩასძახებს." }
-        ],
-        en: [
-          { drop: true, text: "Once in a thousand nights an owl alights on the withered beech and calls out in a wounded, broken voice, “Did you not find it?”—and when weary from calling it hears only “No, not yet,” it bows its head and murmurs low into its breast, “Ghrru, ghrru.”" }
-        ],
-        ar: [
-          { drop: true, text: "في ليلةٍ من كل ألف ليلة تحطّ بومة على الزانة اليابسة وتنادي بصوتٍ كليم: «ألم تجد؟»؛ وحين يرتدّ إليها الجواب وقد أعيها النداء: «لا، لا»، تطأطئ رأسها وتتمتم في صدرها بصوتٍ خفيض." }
-        ]
-      }
-    },
-    {
-      id: "s10", num: "10", h: 205,
-      title: { ka: "მგელი", en: "The Wolf", ar: "الذئب" },
-      caption: { ka: "ზამთრის სიცივე და შინაგანი ფიქრი", en: "Winter cold and inward reflection", ar: "برد الشتاء وتأمل الداخل" },
-      type: "prose",
-      paragraphs: {
-        ka: [
-          { drop: true, text: "ზამთრობით მგელი ესტუმრება ხოლმე ხმელს წიფელს, აიტუზება იმის გვერდით და ღმუის, შიმშილისაგან შეწუხებული. ხმელი წიფელი შეუშფოთრადა სდგას, არც ავს იტყვის, არც კარგს, სდგას გაშტერებული; იმან არც სიბრალული იცის, არც სიმძულვარე; არც სამტროდ აუდუღდება გული, არც სამოკეთოდ; ფიქრობს ხმელი წიფელი თავის თავზე, წარსულზე, აწმყოსა და მომავალზე; გულში თითქო ღრმად ჩასჭედვია მწუხარება." }
-        ],
-        en: [
-          { drop: true, text: "In winter a wolf visits the withered beech, huddling beside it and howling in the grip of hunger. The withered beech stands unmoved, speaking neither ill nor well, gazing out—knowing neither pity nor hatred, neither enmity nor friendship—pondering itself, its past, present, and future, with sorrow forged deep within." }
-        ],
-        ar: [
-          { drop: true, text: "في الشتاء يزور ذئبٌ الزانة اليابسة، فيربض إلى جانبها ويعوي من وطأة الجوع؛ فتقف الزانة ساكنة لا تقول شراً ولا خيراً، لا تعرف شفقةً ولا كراهية ولا عداوةً ولا مودة، تتأمل ذاتها وماضيها وحاضرها ومستقبلها، وحزنٌ عميق راسخ في قلبها." }
-        ]
-      }
-    },
-    {
-      id: "s11", num: "11", h: 95,
-      title: { ka: "ყლორტი", en: "The Shoot", ar: "البرعم" },
-      caption: { ka: "ფესვთან ამოსული პატარა ყლორტი — მზისა და წვიმის მოლოდინში", en: "A small shoot at the root tip—awaiting sun and rain", ar: "برعم صغير عند طرف الجذر ينتظر الشمس والمطر" },
-      type: "prose",
-      paragraphs: {
-        ka: [
-          { drop: true, text: "ხანდახან გადმოაცქერდება მის ერთ ფესვის ბოლოზე ამოსულს პატარა დასახულს ყლორტს, რომელიც მზეს და წვიმას უცდის, რომ გაიზარდოს. ესღაა იმისი ნუგეში..." }
-        ],
-        en: [
-          { drop: true, text: "At times it looks down at a small shoot sprouting at the tip of one root, waiting for sun and rain to grow. That alone is its comfort..." }
-        ],
-        ar: [
-          { drop: true, text: "وأحياناً تنظر نحو برعمٍ صغير طالعٍ عند طرف أحد جذورها، ينتظر الشمس والمطر لينمو؛ وهذا وحده عزاءُها..." }
-        ]
-      }
     }
   ];
 
-  const doc = document.documentElement;
-  let lang = "ka";
-  let curFont = 1;
-  const fontSteps = [0.9, 1, 1.1, 1.22];
+  const langBtn = document.querySelectorAll(".lang-btn");
+  const themeBtn = document.getElementById("theme");
+  const fsDownBtn = document.getElementById("fsDown");
+  const fsUpBtn = document.getElementById("fsUp");
+  const progEl = document.getElementById("prog");
+  const totopEl = document.getElementById("totop");
 
-  function renderAll(){
-    const t = UI[lang];
-    doc.lang = lang;
-    doc.dir = t.dir;
-    document.title = t.title;
+  let curLang = "ka";
+  let fsScale = 1;
+  let isNight = false;
 
-    document.getElementById("brandTitle").textContent = t.brandTitle;
-    document.getElementById("brandAuthor").textContent = t.brandAuthor;
-    document.getElementById("tocBtn").textContent = t.tocBtn;
-    document.getElementById("theme").textContent = doc.getAttribute("data-theme") === "night" ? t.themeDay : t.themeNight;
+  function applyMapLang(lang) {
+    const iframe = document.getElementById("gmapIframe");
+    const openBtn = document.getElementById("mapOpenBtn");
+    const ctaMap = document.getElementById("ctaMap");
+    const mapTitle = document.getElementById("mapTitle");
+    const mapSub = document.getElementById("mapSub");
+    const u = UI[lang];
 
-    document.getElementById("heroKicker").textContent = t.kicker;
-    document.getElementById("heroTitle").textContent = t.heroTitle;
-    document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-    document.getElementById("heroAdapter").textContent = t.heroAdapter;
-    document.getElementById("heroLead").textContent = t.heroLead;
-    document.getElementById("ctaStart").textContent = t.ctaStart;
-    document.getElementById("ctaToc").textContent = t.ctaToc;
+    if (iframe) {
+      iframe.src = `https://www.google.com/maps?q=${MAP_COORDS}&hl=${u.mapHl}&z=15&output=embed`;
+      iframe.title = u.mapTitle;
+    }
+    if (openBtn) {
+      openBtn.href = MAP_URL;
+      openBtn.textContent = u.mapOpenBtn;
+    }
+    if (ctaMap) {
+      ctaMap.href = MAP_URL;
+      ctaMap.textContent = u.ctaMap;
+    }
+    if (mapTitle) mapTitle.textContent = u.mapTitle;
+    if (mapSub) mapSub.textContent = u.mapSub;
+  }
 
-    document.getElementById("heroChips").innerHTML = t.chips.map(c => `<span class="chip">${c}</span>`).join("");
-
-    document.getElementById("narTitle").textContent = t.narTitle;
-    document.getElementById("narSub").textContent = t.narSub;
-    document.getElementById("narBody").innerHTML =
-      t.narrative.map(p => `<p>${p}</p>`).join("") +
-      `<p class="narrative-sig">${t.narrativeSig}</p>`;
-
-    document.getElementById("ecoTitle").textContent = t.ecoTitle;
-    document.getElementById("ecoSub").textContent = t.ecoSub;
-    document.getElementById("ecoGrid").innerHTML = ECO_LINKS.map(item =>
+  function renderEcosystem(lang) {
+    const ecoGrid = document.getElementById("ecoGrid");
+    if (!ecoGrid) return;
+    ecoGrid.innerHTML = ECO_LINKS.map(item =>
       `<a class="eco-link" href="${item.href}" target="_blank" rel="noopener">${item.label[lang]}</a>`
     ).join("");
+  }
 
-    document.getElementById("tocTitle").textContent = t.tocTitle;
-    document.getElementById("tocSub").textContent = t.tocSub;
-    document.getElementById("tocGrid").innerHTML = SCENES.map(s =>
-      `<a class="toc-a" href="#${s.id}"><span class="toc-n">${s.num}</span><span>${s.title[lang]}</span></a>`
+  function renderNarrative(lang) {
+    const u = UI[lang];
+    const narBody = document.getElementById("narBody");
+    if (!narBody) return;
+    narBody.innerHTML =
+      u.narrative.map(p => `<p>${p}</p>`).join("") +
+      `<div class="narrative-sig">${u.narrativeSig}</div>`;
+  }
+
+  function renderToc(lang) {
+    const tocGrid = document.getElementById("tocGrid");
+    if (!tocGrid) return;
+    tocGrid.innerHTML = SCENES.map(sc =>
+      `<a class="toc-a" href="#${sc.id}"><span class="toc-n">${sc.num}</span><span>${sc.title[lang]}</span></a>`
     ).join("");
+  }
 
-    document.getElementById("contentRoot").innerHTML = SCENES.map(s => {
-      if (s.type === "poem") {
-        const stanzasHtml = s.stanzas[lang].map(st =>
-          `<p class="stanza">${st.map(line => `<span>${line}</span>`).join("")}</p>`
-        ).join("");
-        return `
-          <article class="poem reveal in" id="${s.id}">
-            <div class="card">
-              <p class="lbl">${t.poemLabel}</p>
-              <h2>${s.heading[lang]}</h2>
-              <div class="rule"></div>
-              ${stanzasHtml}
-            </div>
-          </article>`;
-      }
-      const parasHtml = s.paragraphs[lang].map(p => {
-        const cls = p.drop ? ' class="drop"' : (p.quote ? ' class="q"' : '');
-        return `<p${cls}>${p.text}</p>`;
+  function renderScenes(lang) {
+    const u = UI[lang];
+    const root = document.getElementById("contentRoot");
+    if (!root) return;
+    root.innerHTML = SCENES.map(sc => {
+      const paras = (sc.paragraphs[lang] || []).map(p => {
+        const cls = p.drop ? "drop" : (p.q ? "q" : "");
+        return `<p${cls ? ` class="${cls}"` : ""}>${p.text}</p>`;
       }).join("");
+
       return `
-        <article class="scene reveal in" id="${s.id}">
-          <div class="scene-h"><span class="n">${s.num}</span><h2>${s.title[lang]}</h2></div>
-          <figure class="art" style="--h:${s.h}">
-            <img src="${PHOTO_SRC}" alt="${s.title[lang]}" loading="lazy">
-            <span class="overlay-badge">${t.captionPrefix}</span>
-            <span class="bignum">${s.num}</span>
+        <section class="scene reveal in" id="${sc.id}">
+          <div class="scene-h">
+            <span class="n">${sc.num}</span>
+            <h2>${sc.title[lang]}</h2>
+          </div>
+          <figure class="art" style="--h:${sc.h}">
+            <img src="${PHOTO_SRC}" alt="${sc.caption[lang]}" loading="lazy">
+            <span class="overlay-badge">${u.captionPrefix}</span>
+            <span class="bignum">${sc.num}</span>
           </figure>
-          <figcaption>${s.caption[lang]}</figcaption>
-          ${parasHtml}
-        </article>`;
+          <figcaption>${sc.caption[lang]}</figcaption>
+          ${paras}
+        </section>
+      `;
     }).join("");
-
-    document.getElementById("closingLine").textContent = t.closingLine;
-    document.getElementById("closingSig").textContent = t.closingSig;
-    document.getElementById("footerRoot").innerHTML = t.footer.join("<br>");
-
-    bindActiveToc();
   }
 
-  function bindActiveToc(){
-    const links = document.querySelectorAll(".toc-a");
-    if (!("IntersectionObserver" in window)) return;
-    const map = {};
-    links.forEach(a => { map[a.getAttribute("href").slice(1)] = a; });
-    const so = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        const a = map[e.target.id];
-        if (!a) return;
-        if (e.isIntersecting){
-          links.forEach(x => x.classList.remove("active"));
-          a.classList.add("active");
-        }
-      });
-    }, { threshold: 0, rootMargin: "-45% 0px -45% 0px" });
-    document.querySelectorAll(".scene, .poem").forEach(el => so.observe(el));
-  }
+  function setLang(lang) {
+    if (!UI[lang]) return;
+    curLang = lang;
+    const u = UI[lang];
 
-  document.querySelectorAll(".lang-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      lang = btn.dataset.lang;
-      document.querySelectorAll(".lang-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      renderAll();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = u.dir;
+    document.title = u.title;
+
+    langBtn.forEach(btn => {
+      btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
     });
-  });
 
-  const prog = document.getElementById("prog");
-  const totop = document.getElementById("totop");
-  function onScroll(){
-    const h = doc.scrollHeight - doc.clientHeight;
-    const y = window.pageYOffset || doc.scrollTop;
-    prog.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
-    totop.classList.toggle("show", y > 600);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  totop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.getElementById("brandTitle").textContent = u.brandTitle;
+    document.getElementById("brandAuthor").textContent = u.brandAuthor;
+    document.getElementById("theme").textContent = isNight ? u.themeDay : u.themeNight;
+    document.getElementById("tocBtn").textContent = u.tocBtn;
+    document.getElementById("heroKicker").textContent = u.kicker;
+    document.getElementById("heroTitle").textContent = u.heroTitle;
+    document.getElementById("heroSubtitle").textContent = u.heroSubtitle;
+    document.getElementById("heroAdapter").textContent = u.heroAdapter;
+    document.getElementById("heroLead").textContent = u.heroLead;
+    document.getElementById("ctaStart").textContent = u.ctaStart;
+    document.getElementById("ctaToc").textContent = u.ctaToc;
 
-  document.getElementById("fsUp").addEventListener("click", () => {
-    curFont = Math.min(fontSteps.length - 1, curFont + 1);
-    doc.style.setProperty("--fs", fontSteps[curFont]);
-  });
-  document.getElementById("fsDown").addEventListener("click", () => {
-    curFont = Math.max(0, curFont - 1);
-    doc.style.setProperty("--fs", fontSteps[curFont]);
-  });
-
-  const themeBtn = document.getElementById("theme");
-  themeBtn.addEventListener("click", () => {
-    const night = doc.getAttribute("data-theme") === "night";
-    const t = UI[lang];
-    if (night) {
-      doc.removeAttribute("data-theme");
-      themeBtn.textContent = t.themeNight;
-    } else {
-      doc.setAttribute("data-theme", "night");
-      themeBtn.textContent = t.themeDay;
+    const chipsEl = document.getElementById("heroChips");
+    if (chipsEl) {
+      chipsEl.innerHTML = u.chips.map(c => `<span class="chip">${c}</span>`).join("");
     }
+
+    document.getElementById("narTitle").textContent = u.narTitle;
+    document.getElementById("narSub").textContent = u.narSub;
+    document.getElementById("ecoTitle").textContent = u.ecoTitle;
+    document.getElementById("ecoSub").textContent = u.ecoSub;
+    document.getElementById("tocTitle").textContent = u.tocTitle;
+    document.getElementById("tocSub").textContent = u.tocSub;
+    document.getElementById("closingLine").textContent = u.closingLine;
+    document.getElementById("closingSig").textContent = u.closingSig;
+
+    const footerRoot = document.getElementById("footerRoot");
+    if (footerRoot) {
+      footerRoot.innerHTML = u.footer.map(line => `<p>${line}</p>`).join("");
+    }
+
+    renderNarrative(lang);
+    renderEcosystem(lang);
+    applyMapLang(lang);
+    renderToc(lang);
+    renderScenes(lang);
+  }
+
+  langBtn.forEach(btn => {
+    btn.addEventListener("click", () => setLang(btn.dataset.lang));
   });
 
-  renderAll();
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      isNight = !isNight;
+      if (isNight) {
+        document.documentElement.setAttribute("data-theme", "night");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      themeBtn.textContent = isNight ? UI[curLang].themeDay : UI[curLang].themeNight;
+    });
+  }
+
+  if (fsDownBtn) {
+    fsDownBtn.addEventListener("click", () => {
+      fsScale = Math.max(0.85, +(fsScale - 0.08).toFixed(2));
+      document.documentElement.style.setProperty("--fs", fsScale);
+    });
+  }
+
+  if (fsUpBtn) {
+    fsUpBtn.addEventListener("click", () => {
+      fsScale = Math.min(1.35, +(fsScale + 0.08).toFixed(2));
+      document.documentElement.style.setProperty("--fs", fsScale);
+    });
+  }
+
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop || document.body.scrollTop;
+    const height = h.scrollHeight - h.clientHeight;
+    if (progEl && height > 0) {
+      progEl.style.width = `${(scrolled / height) * 100}%`;
+    }
+    if (totopEl) {
+      totopEl.classList.toggle("show", scrolled > 320);
+    }
+  }, { passive: true });
+
+  if (totopEl) {
+    totopEl.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+
+  setLang("ka");
 })();
 </script>
 </body>
