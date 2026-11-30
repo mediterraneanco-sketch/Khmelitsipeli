@@ -1,25 +1,17 @@
-# ხმელი წიფელი — ვაჟა-ფშაველა | The Withered Beech | الزانة اليابسة
+# Chargali Legacy (ჩარგალი ლეგასი)
 
-> **Chargali Legacy** პროექტის ნაწილი · [https://chargalilegacy.github.io/](https://chargalilegacy.github.io/)
+Independent private development and cultural initiative in **Chargali village, Pshavi** (Dusheti Municipality, Mtskheta-Mtianeti, Georgia), connecting nature, mountain hospitality, family heritage, and Georgian literary adaptations.
 
-მრავალენოვანი ნარატიული და საკითხავი ვებგვერდი ვაჟა-ფშაველას მოთხრობის **„ხმელი წიფელი“ (1888–1889)** მიხედვით — საავტორო ნარატივით, ილუსტრაციით (`1000033271.jpg`), ასაკობრივი გზამკვლევით (3–18 წელი) და 11 სცენად სტრუქტურირებული ტექსტით **ქართულ (`KA`)**, **ინგლისურ (`EN`)** და **არაბულ (`AR`, `RTL`)** ენებზე.
+## Key Highlights
+- **Location:** Chargali, Pshavi, Georgia (~1,200 m above sea level, ~80 km from Tbilisi)
+- **Coordinates:** `42.3295032, 44.9232883` (`42°19′46″N 44°55′24″E`)
+- **Phase I:** Cottage plots (~200 m²) and individual partnership/investment inquiries
+- **Long-Term Vision:** Mountain hospitality, nature & recreation (including the Botsakhi direction), family memory & Razikashvili genealogy, local produce, and partnerships
+- **Literary Initiative:** Narrative adaptations inspired by Vazha-Pshavela (*Host and Guest*, *The Fawn’s Tale* / *Uyun Al-Ghazal*, and *The Withered Beech*)
 
----
-
-## კავშირი Chargali Legacy-ის სხვა გვერდებთან
-
-ეს პროექტი შექმნილია როგორც **Chargali Legacy** ეკოსისტემის შემადგენელი ნაწილი, რათა მკითხველს შეეძლოს გადასვლა მთავარ პორტალსა და სხვა თემატურ გამოცემებს/გვერდებს შორის:
-
-* **მთავარი პორტალი (Hub):** [https://chargalilegacy.github.io/](https://chargalilegacy.github.io/)
-* **პროექტის ბმული (მაგალითად ქვესაქაღალდე ან რეპოზიტორიუმი):** `https://chargalilegacy.github.io/khmeli-tsipeli/` *(ჩაანაცვლე შენი რეპოზიტორიუმის/გვერდის ზუსტი URL-ით)*
-* **სხვა გვერდები და პროექტები:** მთავარ გვერდზე (`chargalilegacy.github.io`) დაამატე ბარათი/ბმული ამ გამოცემაზე, ხოლო სხვა პროექტების გვერდებიდან დაუკავშირდი როგორც მთავარ პორტალს, ისე ამ გამოცემას.
-
----
-
-## ფაილების სტრუქტურა
-
-```text
-.
-├── index.html          # მრავალენოვანი ვებგვერდი (KA / EN / AR, თემები, ასაკობრივი გზამკვლევი)
-├── 1000033271.jpg      # ვიზუალური მასალა / ილუსტრაცია (უნდა იდოს იმავე დირექტორიაში)
-└── README.md           # პროექტის დოკუმენტაცია და კავშირები სხვა გვერდებთან
+## Official Links & Contact
+- **Google Maps:** https://maps.app.goo.gl/7FbWCgCsujt33avJ9
+- **WhatsApp:** https://wa.me/995599426782 (`+995 599 42 67 82`)
+- **Email:** chargalilegacy@gmail.com
+- **Blog:** https://chargali-legacy.blogspot.com/
+- **Hub:** https://chargalilegacy.github.io/
