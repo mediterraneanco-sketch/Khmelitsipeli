@@ -1,17 +1,29 @@
-# Chargali Legacy (ჩარგალი ლეგასი)
+# ხმელი წიფელი · The Withered Beech · الزانة اليابسة
 
-Independent private development and cultural initiative in **Chargali village, Pshavi** (Dusheti Municipality, Mtskheta-Mtianeti, Georgia), connecting nature, mountain hospitality, family heritage, and Georgian literary adaptations.
+ვაჟა-ფშაველას მოთხრობის (1888–1889)
+ნარატიული გადმოცემა — ვახტანგ იმერლიშვილი.
+Chargali Legacy-ის არაკომერციული
+კულტურული გამოცემა.
 
-## Key Highlights
-- **Location:** Chargali, Pshavi, Georgia (~1,200 m above sea level, ~80 km from Tbilisi)
-- **Coordinates:** `42.3295032, 44.9232883` (`42°19′46″N 44°55′24″E`)
-- **Phase I:** Cottage plots (~200 m²) and individual partnership/investment inquiries
-- **Long-Term Vision:** Mountain hospitality, nature & recreation (including the Botsakhi direction), family memory & Razikashvili genealogy, local produce, and partnerships
-- **Literary Initiative:** Narrative adaptations inspired by Vazha-Pshavela (*Host and Guest*, *The Fawn’s Tale* / *Uyun Al-Ghazal*, and *The Withered Beech*)
+🔗 https://mediterraneanco-sketch.github.io/Khmelitsipeli/
 
-## Official Links & Contact
-- **Google Maps:** https://maps.app.goo.gl/7FbWCgCsujt33avJ9
-- **WhatsApp:** https://wa.me/995599426782 (`+995 599 42 67 82`)
-- **Email:** chargalilegacy@gmail.com
-- **Blog:** https://chargali-legacy.blogspot.com/
-- **Hub:** https://chargalilegacy.github.io/
+## ენები
+ქართული · English · العربية
+(ინგლისური და არაბული — შემოკლებული ვერსიები)
+
+## შენიშვნა
+ეს არ არის ვაჟა-ფშაველას ორიგინალური ტექსტი
+ან მისი სიტყვასიტყვითი თარგმანი.
+ორიგინალი:
+http://geolit.ge/vaja/proza/khmeli_tsipeli.htm
+
+## მიძღვნა
+ეძღვნება დიანა რაზიკაშვილს.
+
+## ფაილები
+- `index.html` — ვებგვერდი
+- `file_1795345836708.jpg` — ილუსტრაცია
+
+## კონტაქტი
+chargalilegacy@gmail.com
+https://chargalilegacy.github.io/
